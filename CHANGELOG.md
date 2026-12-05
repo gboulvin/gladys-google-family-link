@@ -13,5 +13,12 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Google Family Link integration, created from the Gladys JavaScript template.
+- One device per supervised child device: a `Locked` switch and a read-only `Screen time today` sensor, read from Google with the cookies of a parent session (cloud only, unofficial endpoints).
+- Scene trigger `lock_changed`, scene actions `lock_device`, `unlock_device` and `refresh_devices`, and the `family_status` dashboard widget.
+- Descriptions, texts and documentation in English, French, German and Spanish; new cover image.
+
+### Removed
+
+- The template's demo devices, Open-Meteo weather example, and their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-google-family-link/commits/main

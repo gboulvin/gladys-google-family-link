@@ -3,79 +3,76 @@
   "type": "device",
   "name": "Google Family Link",
   "description": {
-    "en": "Google Family Link parental controls: locking and screen time of children's devices",
-    "fr": "Intégration Google Family Link pour Gladys Assistant.",
-    "de": "Google Family Link-Integration für Gladys Assistant.",
-    "es": "Integración de Google Family Link para Gladys Assistant."
+    "en": "Lock your children's devices and follow their screen time with Google Family Link",
+    "fr": "Verrouillez les appareils de vos enfants et suivez leur temps d'écran avec Family Link",
+    "de": "Kindergeräte mit Google Family Link sperren und die Bildschirmzeit verfolgen",
+    "es": "Bloquee los dispositivos de sus hijos y siga su tiempo de pantalla con Family Link"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-google-family-link:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-google-family-link/main/cover.png",
   "categories": ["services"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Google has no public Family Link API. Sign in at families.google.com in a browser, copy the Cookie header of a request (browser developer tools, Network tab) and paste it below. It must contain SAPISID. Cookies expire: paste fresh ones when Google refuses them.",
+        "fr": "Google n'a pas d'API publique pour Family Link. Connectez-vous à families.google.com dans un navigateur, copiez l'en-tête Cookie d'une requête (outils de développement, onglet Réseau) et collez-le ci-dessous. Il doit contenir SAPISID. Les cookies expirent : collez-en de nouveaux quand Google les refuse.",
+        "de": "Google bietet keine öffentliche Family-Link-API. Melden Sie sich im Browser bei families.google.com an, kopieren Sie den Cookie-Header einer Anfrage (Entwicklertools, Reiter Netzwerk) und fügen Sie ihn unten ein. Er muss SAPISID enthalten. Cookies laufen ab: fügen Sie neue ein, wenn Google sie ablehnt.",
+        "es": "Google no tiene una API pública de Family Link. Inicie sesión en families.google.com en un navegador, copie la cabecera Cookie de una petición (herramientas de desarrollo, pestaña Red) y péguela abajo. Debe contener SAPISID. Las cookies caducan: pegue unas nuevas cuando Google las rechace."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://families.google.com/families",
+          "label": {
+            "en": "Google Family Link",
+            "fr": "Google Family Link",
+            "de": "Google Family Link",
+            "es": "Google Family Link"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "cookies",
+      "type": "secret",
+      "label": {
+        "en": "Google cookies",
+        "fr": "Cookies Google",
+        "de": "Google-Cookies",
+        "es": "Cookies de Google"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "Cookie header of a signed-in Google session (contains SAPISID).",
+        "fr": "En-tête Cookie d'une session Google connectée (contient SAPISID).",
+        "de": "Cookie-Header einer angemeldeten Google-Sitzung (enthält SAPISID).",
+        "es": "Cabecera Cookie de una sesión de Google iniciada (contiene SAPISID)."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often Google is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture de Google, en secondes (une minute minimum).",
+        "de": "Wie oft Google gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Cada cuánto se lee Google, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -83,97 +80,231 @@
       "max": 3600
     }
   ],
-  "actions": [
-    {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
-    }
-  ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "lock_changed",
+      "label": {
+        "en": "Device lock changed",
+        "fr": "Verrouillage d'un appareil modifié",
+        "de": "Gerätesperre geändert",
+        "es": "Bloqueo de un dispositivo cambiado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A child's device was locked or unlocked, from Gladys or from Family Link.",
+        "fr": "L'appareil d'un enfant a été verrouillé ou déverrouillé, depuis Gladys ou Family Link.",
+        "de": "Das Gerät eines Kindes wurde gesperrt oder entsperrt, über Gladys oder Family Link.",
+        "es": "El dispositivo de un niño fue bloqueado o desbloqueado, desde Gladys o Family Link."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "required": false
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "locked",
+              "label": {
+                "en": "Locked",
+                "fr": "Verrouillé",
+                "de": "Gesperrt",
+                "es": "Bloqueado"
+              }
+            },
+            {
+              "value": "unlocked",
+              "label": {
+                "en": "Unlocked",
+                "fr": "Déverrouillé",
+                "de": "Entsperrt",
+                "es": "Desbloqueado"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          }
+        },
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "child_name",
+          "type": "string",
+          "label": {
+            "en": "Child name",
+            "fr": "Nom de l'enfant",
+            "de": "Name des Kindes",
+            "es": "Nombre del niño"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "lock_device",
+      "label": {
+        "en": "Lock a device",
+        "fr": "Verrouiller un appareil",
+        "de": "Gerät sperren",
+        "es": "Bloquear un dispositivo"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Lock a child's device.",
+        "fr": "Verrouille l'appareil d'un enfant.",
+        "de": "Sperrt das Gerät eines Kindes.",
+        "es": "Bloquea el dispositivo de un niño."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "done",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "unlock_device",
+      "label": {
+        "en": "Unlock a device",
+        "fr": "Déverrouiller un appareil",
+        "de": "Gerät entsperren",
+        "es": "Desbloquear un dispositivo"
+      },
+      "description": {
+        "en": "Unlock a child's device.",
+        "fr": "Déverrouille l'appareil d'un enfant.",
+        "de": "Entsperrt das Gerät eines Kindes.",
+        "es": "Desbloquea el dispositivo de un niño."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "done",
+          "type": "boolean",
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_devices",
+      "label": {
+        "en": "Refresh the devices",
+        "fr": "Actualiser les appareils",
+        "de": "Geräte aktualisieren",
+        "es": "Actualizar los dispositivos"
+      },
+      "description": {
+        "en": "Read Google Family Link again.",
+        "fr": "Relit Google Family Link.",
+        "de": "Liest Google Family Link erneut.",
+        "es": "Vuelve a leer Google Family Link."
+      },
+      "timeout_seconds": 30,
+      "fields": [],
+      "outputs": [
+        {
+          "key": "devices",
+          "type": "number",
+          "label": {
+            "en": "Devices found",
+            "fr": "Appareils trouvés",
+            "de": "Gefundene Geräte",
+            "es": "Dispositivos encontrados"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "family_status",
+      "label": {
+        "en": "Children's devices",
+        "fr": "Appareils des enfants",
+        "de": "Kindergeräte",
+        "es": "Dispositivos de los niños"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Lock state of every child device, with a refresh button.",
+        "fr": "État de verrouillage de chaque appareil d'enfant, avec un bouton d'actualisation.",
+        "de": "Sperrzustand jedes Kindergeräts mit Aktualisierungsknopf.",
+        "es": "Estado de bloqueo de cada dispositivo de niño, con botón de actualización."
+      },
+      "icon": "lock",
+      "action_timeout_seconds": 30
     }
   ]
 }
